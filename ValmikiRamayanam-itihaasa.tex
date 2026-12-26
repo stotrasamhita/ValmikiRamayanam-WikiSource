@@ -1,0 +1,23 @@
+% !TeX program = XeLaTeX
+% Ornate Kindle Scribe edition. Design: ../itihaasa-styles/itihaasa.sty  Build: bash ../itihaasa-styles/build.sh
+\documentclass[oneside,12pt]{book}
+\usepackage{../itihaasa-styles/itihaasa}
+
+% \includekanda{title}{folder}{file prefix}{number of sargas}, as in kandas.tex
+\newcounter{sarganum}
+\newcommand{\pad}{\ifnum\value{sarganum}<10 00\else\ifnum\value{sarganum}<100 0\fi\fi\arabic{sarganum}}
+\newcommand{\includekanda}[4]{\kanda{#1}\setcounter{sarganum}{0}%
+  \loop\ifnum\value{sarganum}<#4 \stepcounter{sarganum}\edef\sargafile{TeX/#2/#3-sarga-\pad}\expandafter\inputbook\expandafter{\sargafile}\repeat}
+
+\begin{document}\bodysize
+\opener{श्रीमद्वाल्मीकीये आदिकाव्ये}{श्रीमद्रामायणम्}{}
+\storycontents
+\renewcommand{\Book}{श्रीमद्रामायणे}
+\includekanda{बाल-काण्डः}{1-BalaKanda}{bala-kanda}{77}
+\includekanda{अयोध्या-काण्डः}{2-AyodhyaKanda}{ayodhya-kanda}{119}
+\includekanda{अरण्य-काण्डः}{3-AranyaKanda}{aranya-kanda}{75}
+\includekanda{किष्किन्धा-काण्डः}{4-KishkindaKanda}{kishkinda-kanda}{67}
+\includekanda{सुन्दर-काण्डः}{5-SundaraKanda}{sundara-kanda}{68}
+\includekanda{युद्ध-काण्डः}{6-YuddhaKanda}{yuddha-kanda}{128}
+\includekanda{उत्तर-काण्डः}{7-UttaraKanda}{uttara-kanda}{111}
+\end{document}
