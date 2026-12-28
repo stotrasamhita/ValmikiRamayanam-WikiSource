@@ -1,6 +1,23 @@
-# ValmikiRamayanam
+# ValmikiRamayanam-WikiSource
+
+**Retired (December 2026).** This repository was `ValmikiRamayanam`. It is kept for reference and is no longer
+corrected. The text in use is the Gita Press one:
+[ValmikiRamayanam-GitaPress](https://github.com/stotrasamhita/ValmikiRamayanam-GitaPress).
 
 Valmiki Ramayanam PDFs generated from TeX.
+
+## Where the text comes from
+
+- The JSON files in `src/data` were taken from The Sanskrit Channel's
+  [data](https://github.com/shubhattin/thesanskritchannel_projects/tree/main/data/1.%20ramayanam/text_data), which
+  comes from the Rāmāyaṇa on Sanskrit Wikisource. Neither says which printed edition it follows.
+- Ayodhyākāṇḍa, sargas 48 to 88, is the text of valmikiramayan.net, with many words split apart and the sandhi
+  undone.
+- The sarga titles are from the same source; the Gita Press text has none.
+- Changes made here: nasals set to the class nasal, spacing, a few avagrahas, and a few single letters.
+
+A comparison with the Gita Press text in December 2026 found 325 likely slips that were **not** corrected here. They
+are the `slip` rows of `proofreading/round-VR1.json` in ValmikiRamayanam-GitaPress.
 
 ## Generating TeX files
 
@@ -12,7 +29,7 @@ and mirrors the LaTeX folder structure (`TeX/1-BalaKanda`,
 line is annotated with the corresponding Kanda/Sarga/Shloka number comment.
 
 ```bash
-python scripts/generate_tex.py --verbose
+python src/generate_tex.py --verbose
 ```
 
 The script accepts a few useful flags:
